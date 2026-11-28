@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End card template</title>
+<!--
+  END CARD TEMPLATE  (Ahmed Samy)
+
+  One card: photo in a white ring, the stack icons around it on dashed links,
+  name, LinkedIn handle, a QR code and a one-line tagline.
+
+  HOW TO REUSE
+  1. Edit the CARD object at the bottom of this file: name, handle, url, photo,
+     qr, tag, and the icon list (order: top, left, right, bottom-left, bottom-right).
+  2. Open the file in a browser. It works offline; paths are relative to this file.
+  3. For a video end card, open it with ?mode=video (1080x1920) and screenshot the
+     page:  chrome --headless --window-size=1080,1920 --screenshot=end.png <file>?mode=video
+  4. To generate the QR image: python3 -c "import segno;segno.make(URL,error='h').save('qr.svg',dark='#151515',light='#ffffff',border=2)"
+-->
+<style>
+  :root{--bg:#151515;--panel:#1e1e1e;--line:#333;--text:#f1f1f1;--mute:#b4b4b4;--pink:#ff91ac}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--text);
+       font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:24px}
+  .endcard{width:100%;max-width:520px;padding:24px 22px 22px;border:1px solid var(--line);border-radius:24px;
+           background-color:var(--panel);background-image:radial-gradient(#2b2b2b 1.3px,transparent 1.4px);background-size:22px 22px;text-align:center}
+  .ecwrap{max-width:420px;margin:0 auto}
+  .ec{width:100%;height:auto;display:block}
+  .ec .links use{fill:none;stroke:#7d7d7d;stroke-width:2.5;stroke-dasharray:5 7;animation:dash 1.6s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-28}}
+  .ec .pulses circle{fill:var(--pink);filter:drop-shadow(0 0 5px var(--pink))}
+  .ec .tile{fill:#242424;stroke:#565656;stroke-width:1.5}
+  .ec .ring2{fill:none;stroke:#f3f3f3;stroke-width:6;filter:drop-shadow(0 0 14px rgba(255,255,255,.28))}
+  .ec-name{font-size:30px;font-weight:700;margin:2px 0 0}
+  .ec-handle{display:block;color:var(--mute);text-decoration:none;font-size:15px;margin:2px 0 0}
+  .ec-handle:hover{color:var(--pink)}
+  .ec-qr{display:block;width:max-content;background:#fff;border-radius:18px;padding:14px;margin:14px auto 10px;line-height:0;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .ec-qr img{width:184px;height:184px;display:block}
+  .ec-tag{color:var(--pink);font-size:15px;margin:0}
+
+  /* video mode: 1080x1920 end card, dark teal like the videos */
+  body.video{display:flex;width:1080px;height:1920px;min-height:0;padding:0;
+             background:radial-gradient(circle at 50% 38%,#12302b 0%,#0c1a17 55%,#0a1412 100%)}
+  body.video .endcard{max-width:820px;border:0;background-color:transparent;background-image:radial-gradient(#2f4a44 1.8px,transparent 1.9px);background-size:34px 34px;padding:0}
+  body.video .ecwrap{max-width:720px}
+  body.video .ec-name{font-size:58px;margin-top:14px}
+  body.video .ec-handle{font-size:28px}
+  body.video .ec-qr img{width:330px;height:330px}
+  body.video .ec-qr{border-radius:26px;padding:22px;margin:30px auto 18px}
+  body.video .ec-tag{font-size:28px}
+</style>
+</head>
+<body>
+<div class="endcard">
+  <div class="ecwrap" aria-hidden="true"><svg class="ec" viewBox="0 0 520 366" preserveAspectRatio="xMidYMid meet" role="img"></svg></div>
+  <p class="ec-name" id="ecName" lang="ar" dir="rtl"></p>
+  <a class="ec-handle" id="ecHandle" target="_blank" rel="noopener"></a>
+  <a class="ec-qr" id="ecQr" target="_blank" rel="noopener"><img id="ecQrImg" alt="QR code"></a>
+  <p class="ec-tag" id="ecTag" lang="ar" dir="rtl"></p>
+</div>
+
+<script>
+/* ---------------- config ---------------- */
+const CARD = {
+  name: "أحمد سامي",
+  handle: "linkedin.com/in/ahmedsamytaha",
+  url: "https://www.linkedin.com/in/ahmedsamytaha",
+  photo: "assets/ahmed.jpg",
+  qr: "assets/qr-linkedin.svg",
+  tag: "بساطة أكثر = فهم أسرع",
+  /* five slots, in this order: top, left, right, bottom-left, bottom-right.
+     Set a slot to null to leave it empty. */
+  nodes: [
+    { icon: "assets/n8n-symbol.svg" },
+    { icon: "assets/gmail.svg" },
+    { icon: "assets/gemini.svg" },
+    { icon: "assets/sheets.svg" },
+    { icon: "assets/telegram.svg" }
+  ]
+};
+
+/* ---------------- geometry (matches the portfolio card) ---------------- */
+const SLOTS = [
+  { tile: [229, 11, 62], icon: [242, 24, 36, 29], path: "M260 121 C260 100 260 92 260 70", dur: 2.6, begin: -0.5 },
+  { tile: [43, 143, 62], icon: [58, 158, 32, 32], path: "M177 190 C150 190 128 182 102 174", dur: 3, begin: -1.4 },
+  { tile: [415, 143, 62], icon: [430, 158, 32, 32], path: "M343 190 C370 190 392 182 418 174", dur: 3, begin: -0.9 },
+  { tile: [71, 293, 62], icon: [86, 308, 32, 32], path: "M179 227 C160 260 148 296 130 324", dur: 3.4, begin: -2 },
+  { tile: [387, 293, 62], icon: [402, 308, 32, 32], path: "M341 227 C360 260 372 296 390 324", dur: 3.4, begin: -0.8 }
+];
+
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.querySelector("svg.ec");
+const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+const defs = el("defs", {});
+defs.appendChild(el("clipPath", { id: "ecClip" })).appendChild(el("circle", { cx: 260, cy: 205, r: 76 }));
+svg.appendChild(defs);
+
+const links = el("g", { class: "links" });
+const pulses = el("g", { class: "pulses" });
+CARD.nodes.forEach((node, i) => {
+  const s = SLOTS[i];
+  if (!node || !s) return;
+  const pid = "ecp" + i;
+  defs.appendChild(el("path", { id: pid, d: s.path }));
+  links.appendChild(el("use", { href: "#" + pid }));
+  const c = el("circle", { r: 4 });
+  const m = el("animateMotion", { dur: s.dur + "s", begin: s.begin + "s", repeatCount: "indefinite" });
+  m.appendChild(el("mpath", { href: "#" + pid }));
+  c.appendChild(m);
+  pulses.appendChild(c);
+});
+svg.appendChild(links);
+svg.appendChild(pulses);
+
+const tiles = el("g", { class: "tiles" });
+CARD.nodes.forEach((node, i) => {
+  const s = SLOTS[i];
+  if (!node || !s) return;
+  tiles.appendChild(el("rect", { class: "tile", x: s.tile[0], y: s.tile[1], width: s.tile[2], height: s.tile[2], rx: 15 }));
+  tiles.appendChild(el("image", { href: node.icon, x: s.icon[0], y: s.icon[1], width: s.icon[2], height: s.icon[3] }));
+});
+svg.appendChild(tiles);
+svg.appendChild(el("circle", { class: "ring2", cx: 260, cy: 205, r: 84 }));
+svg.appendChild(el("image", { href: CARD.photo, x: 184, y: 129, width: 152, height: 152, "clip-path": "url(#ecClip)", preserveAspectRatio: "xMidYMid slice" }));
+
+/* ---------------- text ---------------- */
+document.getElementById("ecName").textContent = CARD.name;
+const handle = document.getElementById("ecHandle");
+handle.textContent = CARD.handle; handle.href = CARD.url;
+const qr = document.getElementById("ecQr");
+qr.href = CARD.url; qr.setAttribute("aria-label", "Scan or open " + CARD.url);
+const qrImg = document.getElementById("ecQrImg");
+qrImg.src = CARD.qr; qrImg.alt = "QR code that opens " + CARD.url;
+document.getElementById("ecTag").textContent = CARD.tag;
+
+if (new URLSearchParams(location.search).get("mode") === "video") document.body.classList.add("video");
+</script>
+</body>
+</html>
