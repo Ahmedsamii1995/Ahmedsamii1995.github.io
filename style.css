@@ -70,22 +70,3 @@ footer{margin-top:72px;padding:24px 16px;border-top:1px solid var(--line);text-a
 .lead{color:#b8b8b8;margin:-8px 0 22px;max-width:720px}
 .svc .card .body{padding:20px}
 @media (max-width:360px){.nav nav a[href="#services"]{display:none}}
-
-
-/* end card: photo in a ring, stack icons, LinkedIn QR (same look as the video end card) */
-.endcard{max-width:520px;margin:26px auto 6px;padding:24px 22px 22px;border:1px solid var(--line);border-radius:24px;background-color:var(--panel);background-image:radial-gradient(#2b2b2b 1.3px,transparent 1.4px);background-size:22px 22px;text-align:center}
-.ecwrap{max-width:420px;margin:0 auto}
-.ec{width:100%;height:auto;display:block}
-.ec-m{display:none}
-.ec .links use{fill:none;stroke:#7d7d7d;stroke-width:2.5;stroke-dasharray:5 7;animation:dash 1.6s linear infinite}
-.ec .pulses circle{fill:var(--pink);filter:drop-shadow(0 0 5px var(--pink))}
-.ec .tile{fill:#242424;stroke:#565656;stroke-width:1.5}
-.ec .ring2{fill:none;stroke:#f3f3f3;stroke-width:6;filter:drop-shadow(0 0 14px rgba(255,255,255,.28))}
-.ec-name{font-size:30px;font-weight:700;margin:2px 0 0}
-.ec-handle{display:block;color:var(--mute);text-decoration:none;font-size:15px;margin:2px 0 0}
-.ec-handle:hover{color:var(--pink)}
-.ec-qr{display:block;width:max-content;background:#fff;border-radius:18px;padding:14px;margin:14px auto 10px;line-height:0;box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.ec-qr img{width:184px;height:184px;display:block}
-.ec-tag{color:var(--pink);font-size:15px;margin:0}
-@media (max-width:760px){.ec-d{display:none}.ec-m{display:block}.endcard{padding:20px 14px}.ec-qr img{width:164px;height:164px}.ec-name{font-size:26px}}
-@media (prefers-reduced-motion:reduce){.ec .links use,.ec .ring2{animation:none}}
