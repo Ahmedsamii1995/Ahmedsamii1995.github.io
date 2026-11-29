@@ -1,0 +1,17 @@
+name: restore
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+      - run: |
+          DEL=$(git log --diff-filter=D --format=%H -1 -- assets/xyz.jpg)
+          git checkout "${DEL}^" -- assets/xyz.jpg
+          git -c user.name="Ahmedsamii1995" -c user.email="ahmed.samii.taha1995@gmail.com" commit -m "Restore assets/xyz.jpg"
+          git push
